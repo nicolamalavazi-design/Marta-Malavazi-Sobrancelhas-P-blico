@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marta Malavazi - Sobrancelhas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Helvetica, sans-serif;
+    background: #D8BFD8;
+    color: #4e4e4e;
+}
+
+header {
+    background: #DDA0DD;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 2.5em;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    padding-top: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    width: 95%;
+    margin: 25px auto;
+}
+
+.postagem {
+    background: lightgrey;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px #00000018;
+    text-align: center;
+}
+
+h3 {
+    background: #e5d6e5;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.btn-agendar {
+    background: #DDA0DD;
+    color: white;
+    padding: 15px 30px;
+    margin-top: 15px;
+}
+
+.btn-agendar:hover {
+    background: #bd82bd;
+}
+
+#formulario-agendamento,
+#login-admin,
+#painel-admin {
+    display: none;
+    background: white;
+    border: 2px solid #DDA0DD;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.campo-form {
+    margin-bottom: 22px;
+}
+
+.campo-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.campo-form input,
+.campo-form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: inherit;
+    background: white;
+}
+
+.campo-form select {
+    cursor: pointer;
+}
+
+.campo-form select:disabled {
+    background: #eeeeee;
+    cursor: not-allowed;
+}
+
+.campo-form input:focus,
+.campo-form select:focus {
+    outline: none;
+    border: 2px solid #DDA0DD;
+}
+
+.informacao {
+    background: #f8eafa;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.grade-dias {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.dia-btn {
+    background: #f8eafa;
+    color: #925792;
+    border: 1px solid #DDA0DD;
+    padding: 14px 7px;
+}
+
+.dia-btn small {
+    display: block;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+.dia-btn:hover,
+.dia-btn.selecionado {
+    background: #925792;
+    color: white;
+}
+
+.aviso {
+    color: #a94442;
+    font-size: 0.9em;
+    margin-top: 7px;
+}
+
+#mensagem-horarios {
+    color: #777;
+    margin-top: 8px;
+    font-size: 0.9em;
+}
+
+.btn-confirmar {
+    background: #28a745;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-confirmar:hover {
+    background: #218838;
+}
+
+.btn-confirmar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#mensagem-sucesso {
+    display: none;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 8px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+#mensagem-sucesso h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #218838;
+}
+
+.admin-titulo {
+    color: #925792;
+    margin-bottom: 15px;
+}
+
+.agendamento {
+    background: #f8eafa;
+    border-left: 5px solid #DDA0DD;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 12px 0;
+    line-height: 1.8;
+}
+
+.status {
+    color: #218838;
+    font-weight: bold;
+}
+
+.btn-cancelar {
+    background: #dc3545;
+    color: white;
+    padding: 9px 14px;
+    margin-top: 12px;
+}
+
+.btn-sair {
+    background: #777;
+    color: white;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #DDA0DD;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media(max-width: 600px) {
+    .postagem {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    #formulario-agendamento,
+    #login-admin,
+    #painel-admin {
+        padding: 16px;
+    }
+
+    .grade-dias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+    <div id="menu">
+          <a href="index.html">Home</a> |
+          <a href="carreira profissional.html">Carreira profissional</a> |
+          <a href="preços e tipos de sobrancelha.html">Preços e tipos de sobrancelhas</a> |
+          <a href="agendamentos online.html">Agendamentos online</a> |
+          <a href="contato.html">Contato</a>
+         
+       </div>
+
+<header>
+    <h1>MARTA MALAVAZI <span style="color:#fff;"></span><h1> SOBRANCELHAS <span style="color:black"</h1>
+    <p>Design de Sobrancelhas e Estética</p>
+
+    <nav>
+        <a href="agendamentos online.html">Agendamentos online</a> 
+         
+
+    </nav>
+</header>
+
+<main>
+
+<div class="postagem">
+
+    <h3>Realce a beleza do seu olhar!</h3>
+
+    <p>
+        Escolha o melhor dia e horário para cuidar das suas
+        sobrancelhas com atendimento personalizado.
+    </p>
+
+    <button
+        id="btn-abrir"
+        class="btn-agendar"
+        type="button"
+        onclick="mostrarFormulario()">
+        Agendar Minha Sobrancelha
+    </button>
+
+    <!-- FORMULÁRIO DA CLIENTE -->
+
+    <div id="formulario-agendamento">
+
+        <h2 style="text-align:center; margin-bottom:20px;">
+            Agende seu horário
+        </h2>
+
+        <div class="informacao">
+            <strong>Horários de atendimento:</strong><br>
+            Segunda a sexta: 13:00 às 19:00<br>
+            Sábado: 08:00 às 18:00<br>
+            Domingo e feriados: Fechado.<br>
+            <small>Os horários são disponibilizados a cada 30 minutos.</small>
+        </div>
+
+        <form id="form-cliente">
+
+            <div class="campo-form">
+                <label for="nome">Seu nome completo:</label>
+                <input
+                    type="text"
+                    id="nome"
+                    maxlength="100"
+                    placeholder="Digite seu nome completo"
+                    required>
+            </div>
+
+            <div class="campo-form">
+                <label for="tipo">Tipo de sobrancelha:</label>
+
+                <select id="tipo" required>
+                    <option value="">Selecione o procedimento</option>
+                    <option value="Design Personalizado">Design Personalizado</option>
+                    <option value="Design personalizado com Henna">Design personalizado com Henna</option>
+                    <option value="Micropigmentação Shadow Sombreado">Micropigmentação Shadow Sombreado</option>
+                    <option value="Micropigmentação Nanoblading Fios realistas">Micropigmentação Nanoblading Fios realistas</option>
+                    <option value="Micropigmentação Labial(Técnica de revitalização da cor)">Micropigmentação Labial(Técnica de revitalização da cor)</option>
+                </select>
+            </div>
+
+            <!-- ESCOLHER DIA -->
+
+            <div class="campo-form">
+
+                <label>1. Escolha o dia da semana:</label>
+
+                <div class="grade-dias">
+
+                    <button type="button" class="dia-btn" data-dia="1">
+                        Segunda-feira
+                        <small>13h às 19h</small>
+                    </button>
+
+                    <button type="button" class="dia-btn" data-dia="2">
+                        Terça-feira
+                        <small>13h às 19h</small>
+                    </button>
+
+                    <button type="button" class="dia-btn" data-dia="3">
+                        Quarta-feira
+                        <small>13h às 19h</small>
+                    </button>
+
+                    <button type="button" class="dia-btn" data-dia="4">
+                        Quinta-feira
+                        <small>13h às 19h</small>
+                    </button>
+
+                    <button type="button" class="dia-btn" data-dia="5">
+                        Sexta-feira
+                        <small>13h às 19h</small>
+                    </button>
+
+                    <button type="button" class="dia-btn" data-dia="6">
+                        Sábado
+                        <small>08h às 18h</small>
+                    </button>
+
+                    <div class="dia-btn" style="text-align:center; opacity:.6; cursor:not-allowed;">
+                        Domingo
+                        <small>Fechado</small>
+                    </div>
+
+                </div>
+
+                <p id="aviso-dia" class="aviso">
+                    Selecione um dia para continuar.
+                </p>
+
+            </div>
+
+            <!-- ESCOLHER DATA -->
+
+            <div class="campo-form">
+
+                <label for="data">2. Escolha a data:</label>
+
+                <input
+                    type="date"
+                    id="data"
+                    disabled
+                    required>
+
+                <p id="aviso-data" class="aviso"></p>
+
+            </div>
+
+            <!-- LISTA SUSPENSA DE HORÁRIOS -->
+
+            <div class="campo-form">
+
+                <label for="horario">
+                    3. Escolha um horário disponível:
+                </label>
+
+                <select id="horario" required disabled>
+                    <option value="">Escolha primeiro o dia e a data</option>
+                </select>
+
+                <p id="mensagem-horarios">
+                    Os horários aparecerão depois que você escolher a data.
+                </p>
+
+            </div>
+
+            <button type="submit" class="btn-confirmar">
+                Agendar meu horário
+            </button>
+
+        </form>
+    </div>
+
+    <!-- CONFIRMAÇÃO -->
+
+    <div id="mensagem-sucesso"></div>
+
+    <!-- LOGIN ADMINISTRATIVO -->
+
+    <button
+        type="button"
+        class="btn-agendar"
+        onclick="mostrarLogin()"
+        style="margin-top:35px; background:#8e668e;">
+        Área Administrativa - Marta
+    </button>
+
+    <div id="login-admin">
+
+        <h2 class="admin-titulo">Acesso da Marta Malavazi</h2>
+
+        <form id="form-login">
+
+            <div class="campo-form">
+                <label for="email-admin">E-mail:</label>
+                <input type="email" id="email-admin" required>
+            </div>
+
+            <div class="campo-form">
+                <label for="senha-admin">Senha:</label>
+                <input type="password" id="senha-admin" required>
+            </div>
+
+            <button type="submit" class="btn-confirmar">
+                Entrar na agenda
+            </button>
+
+        </form>
+
+        <p id="erro-login" class="aviso"></p>
+
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO -->
+
+    <div id="painel-admin">
+
+        <h2 class="admin-titulo">Agenda de Marta Malavazi</h2>
+
+        <button class="btn-sair" onclick="sairAdmin()">
+            Sair da área administrativa
+        </button>
+
+        <div class="campo-form">
+            <label for="filtro-data">Consultar agendamentos por data:</label>
+            <input
+                type="date"
+                id="filtro-data"
+                onchange="renderizarAgendamentos()">
+        </div>
+
+        <p id="total-agendamentos" class="status"></p>
+
+        <div id="lista-agendamentos">
+            Carregando agenda...
+        </div>
+
+    </div>
+
+</div>
+</main>
+
+<footer id="contato">
+    <p>© 2026 Marta Malavazi - Design de Sobrancelhas</p>
+</footer>
+
+
+<script type="module">
+
+// ==========================================
+// 1. FIREBASE
+// ==========================================
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    runTransaction,
+    collection,
+    query,
+    orderBy,
+    onSnapshot,
+    writeBatch
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+import {
+    getAuth,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+
+// COLOQUE AQUI AS CREDENCIAIS DO SEU FIREBASE
+
+const firebaseConfig = {
+    apiKey: "SUA_API_KEY",
+    authDomain: "SEU_PROJETO.firebaseapp.com",
+    projectId: "SEU_PROJECT_ID",
+    storageBucket: "SEU_PROJETO.firebasestorage.app",
+    messagingSenderId: "SEU_MESSAGING_SENDER_ID",
+    appId: "SEU_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+
+// ==========================================
+// 2. ELEMENTOS DO HTML
+// ==========================================
+
+const formulario = document.getElementById("formulario-agendamento");
+const mensagem = document.getElementById("mensagem-sucesso");
+const login = document.getElementById("login-admin");
+const painel = document.getElementById("painel-admin");
+
+const campoData = document.getElementById("data");
+const campoHorario = document.getElementById("horario");
+
+const mensagemHorarios = document.getElementById("mensagem-horarios");
+
+const botoesDias = document.querySelectorAll(".dia-btn[data-dia]");
+
+let diaSelecionado = null;
+let horarioSelecionado = null;
+let consultaAtual = 0;
+
+let reservas = [];
+let pararEscuta = null;
+
+
+// ==========================================
+// 3. DATA LOCAL
+// ==========================================
+
+function obterDataLocal() {
+
+    const hoje = new Date();
+
+    const ano = hoje.getFullYear();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+
+    return `${ano}-${mes}-${dia}`;
+}
+
+campoData.min = obterDataLocal();
+
+
+// ==========================================
+// 4. CALCULAR PÁSCOA
+// ==========================================
+
+function calcularPascoa(ano) {
+
+    const a = ano % 19;
+    const b = Math.floor(ano / 100);
+    const c = ano % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+
+    const mes = Math.floor((h + l - 7 * m + 114) / 31);
+    const dia = ((h + l - 7 * m + 114) % 31) + 1;
+
+    return new Date(ano, mes - 1, dia);
+}
+
+
+// ==========================================
+// 5. VERIFICAR FERIADOS
+// ==========================================
+
+function verificarFeriado(data) {
+
+    const feriados = [
+        "01-01",
+        "04-21",
+        "05-01",
+        "09-07",
+        "10-12",
+        "11-02",
+        "11-15",
+        "11-20",
+        "12-25"
+    ];
+
+    const mesDia =
+        String(data.getMonth() + 1).padStart(2, "0") +
+        "-" +
+        String(data.getDate()).padStart(2, "0");
+
+    if (feriados.includes(mesDia)) {
+        return true;
+    }
+
+    const pascoa = calcularPascoa(data.getFullYear());
+
+    const sextaSanta = new Date(
+        data.getFullYear(),
+        pascoa.getMonth(),
+        pascoa.getDate() - 2
+    );
+
+    return (
+        data.getFullYear() === sextaSanta.getFullYear() &&
+        data.getMonth() === sextaSanta.getMonth() &&
+        data.getDate() === sextaSanta.getDate()
+    );
+}
+
+
+// ==========================================
+// 6. ABRIR FORMULÁRIO
+// ==========================================
+
+window.mostrarFormulario = function() {
+
+    formulario.style.display = "block";
+    mensagem.style.display = "none";
+    login.style.display = "none";
+
+    document.getElementById("btn-abrir").style.display = "none";
+};
+
+
+// ==========================================
+// 7. ESCOLHER DIA DA SEMANA
+// ==========================================
+
+botoesDias.forEach(botao => {
+
+    botao.addEventListener("click", function() {
+
+        diaSelecionado = Number(this.dataset.dia);
+
+        botoesDias.forEach(b => {
+            b.classList.remove("selecionado");
+        });
+
+        this.classList.add("selecionado");
+
+        campoData.value = "";
+        campoHorario.innerHTML =
+            '<option value="">Escolha primeiro a data</option>';
+
+        campoHorario.disabled = true;
+
+        horarioSelecionado = null;
+
+        campoData.disabled = false;
+
+        mensagemHorarios.textContent =
+            "Agora escolha uma data correspondente ao dia selecionado.";
+
+        document.getElementById("aviso-dia").textContent =
+            "Dia selecionado! Agora escolha a data.";
+
+        document.getElementById("aviso-data").textContent = "";
+
+        consultaAtual++;
+
+    });
+
+});
+
+
+// ==========================================
+// 8. FUNÇÃO GERAR HORÁRIOS
+// ==========================================
+
+function gerarHorarios(diaSemana) {
+
+    const inicio = diaSemana === 6 ? 8 : 13;
+    const fim = diaSemana === 6 ? 18 : 19;
+
+    const horarios = [];
+
+    for (let minutos = inicio * 60; minutos <= fim * 60; minutos += 30) {
+
+        const hora = String(
+            Math.floor(minutos / 60)
+        ).padStart(2, "0");
+
+        const minuto = String(
+            minutos % 60
+        ).padStart(2, "0");
+
+        horarios.push(`${hora}:${minuto}`);
+
+    }
+
+    return horarios;
+}
+
+
+// ==========================================
+// 9. MOSTRAR HORÁRIOS NO SELECT
+// ==========================================
+
+async function atualizarHorarios() {
+
+    const numeroConsulta = ++consultaAtual;
+
+    const data = campoData.value;
+
+    campoHorario.innerHTML =
+        '<option value="">Selecione um horário</option>';
+
+    campoHorario.disabled = true;
+
+    horarioSelecionado = null;
+
+    if (!data || diaSelecionado === null) {
+
+        mensagemHorarios.textContent =
+            "Escolha primeiro o dia e a data.";
+
+        return;
+    }
+
+    const [ano, mes, dia] = data.split("-").map(Number);
+
+    const dataEscolhida = new Date(ano, mes - 1, dia);
+
+    const diaSemana = dataEscolhida.getDay();
+
+    if (diaSemana !== diaSelecionado) {
+
+        document.getElementById("aviso-data").textContent =
+            "A data não corresponde ao dia da semana escolhido.";
+
+        campoData.value = "";
+
+        mensagemHorarios.textContent =
+            "Escolha uma data correspondente ao dia selecionado.";
+
+        return;
+    }
+
+    if (data < obterDataLocal()) {
+
+        document.getElementById("aviso-data").textContent =
+            "Não é possível agendar em uma data passada.";
+
+        campoData.value = "";
+
+        return;
+    }
+
+    if (diaSemana === 0 || verificarFeriado(dataEscolhida)) {
+
+        document.getElementById("aviso-data").textContent =
+            "Não haverá atendimento nesta data.";
+
+        campoData.value = "";
+
+        mensagemHorarios.textContent =
+            "Escolha outra data para continuar.";
+
+        return;
+    }
+
+    document.getElementById("aviso-data").textContent = "";
+
+    // GERA OS HORÁRIOS IMEDIATAMENTE
+
+    let horarios = gerarHorarios(diaSemana);
+
+    // REMOVE OS HORÁRIOS QUE JÁ PASSARAM
+
+    if (data === obterDataLocal()) {
+
+        const agora = new Date();
+
+        const minutosAgora =
+            agora.getHours() * 60 + agora.getMinutes();
+
+        horarios = horarios.filter(horario => {
+
+            const [hora, minuto] = horario.split(":").map(Number);
+
+            return (hora * 60 + minuto) > minutosAgora;
+
+        });
+
+    }
+
+    if (horarios.length === 0) {
+
+        campoHorario.innerHTML =
+            '<option value="">Nenhum horário disponível</option>';
+
+        mensagemHorarios.textContent =
+            "Não há mais horários disponíveis para esta data.";
+
+        return;
+    }
+
+    // COLOCA OS HORÁRIOS NO SELECT ANTES DA CONSULTA AO FIREBASE
+
+    campoHorario.innerHTML =
+        '<option value="">Selecione um horário</option>';
+
+    horarios.forEach(horario => {
+
+        const opcao = document.createElement("option");
+
+        opcao.value = horario;
+        opcao.textContent = horario;
+
+        campoHorario.appendChild(opcao);
+
+    });
+
+    campoHorario.disabled = false;
+
+    mensagemHorarios.textContent =
+        "Carregando a disponibilidade dos horários...";
+
+    // CONSULTA O FIREBASE PARA RETIRAR OS HORÁRIOS OCUPADOS
+
+    try {
+
+        const consultas = await Promise.all(
+
+            horarios.map(async horario => {
+
+                const id = data + "_" + horario.replace(":", "-");
+
+                const referencia = doc(db, "slots", id);
+
+                const resultado = await getDoc(referencia);
+
+                return {
+                    horario: horario,
+                    ocupado: resultado.exists()
+                };
+
+            })
+
+        );
+
+        // SE A CLIENTE MUDOU A DATA, IGNORA ESTA CONSULTA
+
+        if (numeroConsulta !== consultaAtual) {
+            return;
+        }
+
+        const ocupados = consultas
+            .filter(item => item.ocupado)
+            .map(item => item.horario);
+
+        // REMOVE DO SELECT OS HORÁRIOS OCUPADOS
+
+        ocupados.forEach(horario => {
+
+            const opcao = Array.from(campoHorario.options)
+                .find(item => item.value === horario);
+
+            if (opcao) {
+                opcao.remove();
+            }
+
+        });
+
+        if (campoHorario.options.length <= 1) {
+
+            campoHorario.innerHTML =
+                '<option value="">Nenhum horário disponível</option>';
+
+            campoHorario.disabled = true;
+
+            mensagemHorarios.textContent =
+                "Todos os horários desta data já foram reservados.";
+
+        } else {
+
+            mensagemHorarios.textContent =
+                "Selecione um dos horários disponíveis.";
+
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao consultar horários no Firebase:", erro);
+
+        if (numeroConsulta !== consultaAtual) {
+            return;
+        }
+
+        mensagemHorarios.textContent =
+            "Não foi possível verificar os horários reservados. Verifique a configuração do Firebase.";
+
+    }
+
+}
+
+
+// ATUALIZA QUANDO A DATA É ESCOLHIDA
+
+campoData.addEventListener("change", atualizarHorarios);
+
+
+// ATUALIZA O HORÁRIO ESCOLHIDO
+
+campoHorario.addEventListener("change", function() {
+
+    horarioSelecionado = campoHorario.value || null;
+
+});
+
+
+// ==========================================
+// 10. CONFIRMAR AGENDAMENTO
+// ==========================================
+
+document.getElementById("form-cliente").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const nome = document.getElementById("nome").value.trim();
+
+        const tipo = document.getElementById("tipo").value;
+
+        const data = campoData.value;
+
+        const horario = campoHorario.value;
+
+        if (!nome || !tipo || !data || !horario || diaSelecionado === null) {
+
+            alert(
+                "Preencha todos os campos e selecione um horário."
+            );
+
+            return;
+        }
+
+        const [ano, mes, dia] = data.split("-").map(Number);
+
+        const dataEscolhida = new Date(ano, mes - 1, dia);
+
+        const diaSemana = dataEscolhida.getDay();
+
+        if (
+            data < obterDataLocal() ||
+            diaSemana !== diaSelecionado ||
+            diaSemana === 0 ||
+            verificarFeriado(dataEscolhida)
+        ) {
+
+            alert("A data selecionada não está disponível.");
+
+            return;
+        }
+
+        const horariosPermitidos = gerarHorarios(diaSemana);
+
+        if (!horariosPermitidos.includes(horario)) {
+
+            alert("O horário selecionado não é válido para esse dia.");
+
+            return;
+        }
+
+        if (data === obterDataLocal()) {
+
+            const [hora, minuto] = horario.split(":").map(Number);
+
+            const agora = new Date();
+
+            const minutosAgora =
+                agora.getHours() * 60 + agora.getMinutes();
+
+            if ((hora * 60 + minuto) <= minutosAgora) {
+
+                alert("Esse horário já passou.");
+
+                await atualizarHorarios();
+
+                return;
+            }
+        }
+
+        const id = data + "_" + horario.replace(":", "-");
+
+        const slotRef = doc(db, "slots", id);
+
+        const reservaRef = doc(db, "bookings", id);
+
+        const botaoConfirmar = document.querySelector(
+            "#form-cliente .btn-confirmar"
+        );
+
+        botaoConfirmar.disabled = true;
+        botaoConfirmar.textContent = "Confirmando...";
+
+        try {
+
+            // TRANSAÇÃO PARA EVITAR DUAS RESERVAS NO MESMO HORÁRIO
+
+            await runTransaction(db, async transacao => {
+
+                const slot = await transacao.get(slotRef);
+
+                if (slot.exists()) {
+                    throw new Error("HORARIO_OCUPADO");
+                }
+
+                transacao.set(slotRef, {
+                    reservado: true,
+                    data: data,
+                    horario: horario
+                });
+
+                transacao.set(reservaRef, {
+                    nome: nome,
+                    tipo: tipo,
+                    data: data,
+                    horario: horario,
+                    criadoEm: new Date().toISOString()
+                });
+
+            });
+
+            // MENSAGEM DE SUCESSO
+
+            const dataFormatada =
+                dia.toString().padStart(2, "0") + "/" +
+                mes.toString().padStart(2, "0") + "/" +
+                ano;
+
+            mensagem.innerHTML = "";
+
+            const titulo = document.createElement("h2");
+
+            titulo.textContent =
+                "Sobrancelha agendada com sucesso!";
+
+            const texto = document.createElement("p");
+
+            texto.textContent =
+                "Obrigada, " + nome +
+                "! Seu agendamento foi confirmado.";
+
+            const detalhes = document.createElement("p");
+
+            detalhes.style.marginTop = "15px";
+
+            detalhes.textContent =
+                "Procedimento: " + tipo +
+                " | Data: " + dataFormatada +
+                " | Horário: " + horario;
+
+            const agradecimento = document.createElement("p");
+
+            agradecimento.style.marginTop = "15px";
+
+            agradecimento.textContent =
+                "Aguardamos você! Obrigada por escolher Marta Malavazi.";
+
+            mensagem.append(
+                titulo,
+                texto,
+                detalhes,
+                agradecimento
+            );
+
+            formulario.style.display = "none";
+
+            mensagem.style.display = "block";
+
+            document.getElementById("btn-abrir").style.display = "none";
+
+            document.getElementById("form-cliente").reset();
+
+            campoData.disabled = true;
+
+            campoHorario.innerHTML =
+                '<option value="">Escolha primeiro o dia e a data</option>';
+
+            campoHorario.disabled = true;
+
+            horarioSelecionado = null;
+            diaSelecionado = null;
+
+            botoesDias.forEach(b => {
+                b.classList.remove("selecionado");
+            });
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            if (erro.message === "HORARIO_OCUPADO") {
+
+                alert(
+                    "Esse horário acabou de ser reservado. Escolha outro."
+                );
+
+            } else {
+
+                alert(
+                    "Não foi possível realizar o agendamento. Verifique o Firebase."
+                );
+
+            }
+
+            await atualizarHorarios();
+
+        } finally {
+
+            botaoConfirmar.disabled = false;
+            botaoConfirmar.textContent = "Agendar meu horário";
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// 11. LOGIN DA MARTA
+// ==========================================
+
+window.mostrarLogin = function() {
+
+    login.style.display = "block";
+    formulario.style.display = "none";
+    mensagem.style.display = "none";
+
+};
+
+document.getElementById("form-login").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const email = document.getElementById("email-admin").value;
+        const senha = document.getElementById("senha-admin").value;
+
+        try {
+
+            await signInWithEmailAndPassword(auth, email, senha);
+
+            document.getElementById("erro-login").textContent = "";
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            document.getElementById("erro-login").textContent =
+                "E-mail ou senha incorretos.";
+
+        }
+
+    }
+);
+
+
+// ==========================================
+// 12. PAINEL ADMINISTRATIVO
+// ==========================================
+
+onAuthStateChanged(auth, usuario => {
+
+    if (pararEscuta) {
+
+        pararEscuta();
+        pararEscuta = null;
+
+    }
+
+    if (usuario) {
+
+        login.style.display = "none";
+        painel.style.display = "block";
+        formulario.style.display = "none";
+        mensagem.style.display = "none";
+
+        const consulta = query(
+            collection(db, "bookings"),
+            orderBy("data", "asc")
+        );
+
+        pararEscuta = onSnapshot(
+
+            consulta,
+
+            resultado => {
+
+                reservas = resultado.docs.map(item => ({
+                    id: item.id,
+                    ...item.data()
+                }));
+
+                renderizarAgendamentos();
+
+            },
+
+            erro => {
+
+                console.error(erro);
+
+                document.getElementById("lista-agendamentos").textContent =
+                    "Não foi possível acessar os agendamentos. Verifique as regras do Firebase.";
+
+            }
+
+        );
+
+    } else {
+
+        painel.style.display = "none";
+
+    }
+
+});
+
+
+// ==========================================
+// 13. MOSTRAR AGENDAMENTOS
+// ==========================================
+
+window.renderizarAgendamentos = function() {
+
+    const lista = document.getElementById("lista-agendamentos");
+
+    const filtro = document.getElementById("filtro-data").value;
+
+    lista.innerHTML = "";
+
+    const filtradas = reservas
+        .filter(r => !filtro || r.data === filtro)
+        .sort((a, b) =>
+            a.data.localeCompare(b.data) ||
+            a.horario.localeCompare(b.horario)
+        );
+
+    document.getElementById("total-agendamentos").textContent =
+        "Total de agendamentos: " + filtradas.length;
+
+    if (filtradas.length === 0) {
+
+        lista.textContent = "Nenhum agendamento encontrado.";
+
+        return;
+    }
+
+    filtradas.forEach(reserva => {
+
+        const card = document.createElement("div");
+
+        card.className = "agendamento";
+
+        const titulo = document.createElement("strong");
+
+        titulo.textContent = "Cliente: " + reserva.nome;
+
+        const dados = document.createElement("p");
+
+        dados.textContent =
+            "Procedimento: " + reserva.tipo +
+            " | Data: " + reserva.data.split("-").reverse().join("/") +
+            " | Horário: " + reserva.horario;
+
+        const status = document.createElement("p");
+
+        status.className = "status";
+
+        status.textContent = "Agendamento confirmado";
+
+        const cancelar = document.createElement("button");
+
+        cancelar.className = "btn-cancelar";
+
+        cancelar.textContent = "Cancelar e liberar horário";
+
+        cancelar.addEventListener("click", () => {
+            cancelarAgendamento(reserva);
+        });
+
+        card.append(
+            titulo,
+            dados,
+            status,
+            cancelar
+        );
+
+        lista.appendChild(card);
+
+    });
+
+};
+
+
+// ==========================================
+// 14. CANCELAR E LIBERAR HORÁRIO
+// ==========================================
+
+async function cancelarAgendamento(reserva) {
+
+    const confirmar = confirm(
+        "Deseja cancelar o agendamento de " +
+        reserva.nome + " às " + reserva.horario + "?"
+    );
+
+    if (!confirmar) return;
+
+    try {
+
+        const lote = writeBatch(db);
+
+        lote.delete(doc(db, "bookings", reserva.id));
+
+        lote.delete(doc(db, "slots", reserva.id));
+
+        await lote.commit();
+
+        alert(
+            "Agendamento cancelado! O horário está disponível novamente."
+        );
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert("Não foi possível cancelar o agendamento.");
+
+    }
+
+}
+
+
+// ==========================================
+// 15. SAIR DO PAINEL
+// ==========================================
+
+window.sairAdmin = async function() {
+
+    await signOut(auth);
+
+    painel.style.display = "none";
+    login.style.display = "block";
+
+};
+
+</script>
+
+</body>
+</html>

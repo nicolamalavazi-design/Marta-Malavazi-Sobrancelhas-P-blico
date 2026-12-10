@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-size: 1em;
+    font-family: "Trebuchet MS", Helvetica, sans-serif;
+    background: #D8BFD8;
+}
+
+/* CABEÇALHO */
+
+#area-cabecalho {
+    background-color: #DDA0DD;
+    padding: 15px;
+    text-align: center;
+}
+
+#area-logo, #menu {
+    padding: 10px;
+}
+
+h1 {
+    font-size: clamp(22px, 5vw, 40px);
+    color: #4e4e4e;
+}
+
+.branco {
+    color: white;
+}
+
+/* MENU */
+
+a {
+    text-decoration: none;
+}
+
+#area-cabecalho a:link,
+#area-cabecalho a:visited {
+    color: white;
+    padding: 8px 12px;
+}
+
+#area-cabecalho a:hover {
+    color: #f7b600;
+    background: white;
+}
+
+/* ÁREA PRINCIPAL */
+
+#area-principal {
+    background: #DDA0DD;
+    width: 95%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#area-postagens {
+    width: 100%;
+}
+
+.postagem {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 20px;
+    background: lightgrey;
+    text-align: center;
+}
+
+/* IMAGENS */
+
+.postagem img {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* TEXTOS */
+
+.data-postagem {
+    font-size: 0.8em;
+    border-bottom: 1px solid #f4f4f4;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+h3 {
+    color: #565656;
+    background: #ccc;
+    padding: 5px;
+}
+
+/* RODAPÉ */
+
+#rodape {
+    clear: both;
+    text-align: center;
+    padding: 15px;
+    background: #ccc;
+}
+
+/* TABLETS */
+
+@media screen and (max-width: 768px) {
+
+    #area-principal {
+        width: 95%;
+    }
+
+    .postagem {
+        padding: 20px;
+    }
+
+}
+
+/* CELULARES */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    #area-cabecalho {
+        padding: 10px;
+    }
+
+    #menu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #menu a {
+        display: block;
+        width: 100%;
+        padding: 12px;
+    }
+
+    #area-principal {
+        width: 100%;
+    }
+
+    .postagem {
+        padding: 15px;
+    }
+
+    .postagem img {
+        width: 100%;
+        max-width: 550px;
+    }
+
+}

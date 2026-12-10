@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>MARTA MALAVAZI SOBRANCELHAS</title>
+    <link rel="stylesheet" type="text/css" href="preços e tipos de sobrancelha.css">
+</head>
+
+
+
+
+<body>
+    <div id="area-cabecalho">
+          <div id="area-logo">
+            <h1>MARTA MALAVAZI<span class="branco"> SOBRANCELHAS</span></h1>
+
+          </div>
+          <div id="menu">
+          <a href="index.html">Home</a> |
+          <a href="carreira profissional.html">Carreira profissional</a> |
+          <a href="preços e tipos de sobrancelha.html">Preços e tipos de sobrancelhas</a>|
+          <a href="agendamentos online.html">Agendamentos online</a> |
+          <a href="contato.html">Contato</a>
+         
+       </div>
+    </div>
+     
+<div>
+<table>
+  <thead>
+    <tr>
+      <th>Tipo de Sobrancelha</th>
+      <th>Descrição</th>
+      <th>Preço</th>
+    </tr>
+  </thead>
+  <tbody id="tabela-sobrancelhas"></tbody>
+</table>
+</div>
+
+<script>
+const servicosSobrancelha = [
+  {
+    tipo: "Design personalizado",
+    descricao: "Técnica que modela as sobrancelhas usando mapeamento e medidas faciais, para deixar natural",
+    preco: 60
+  },
+  {
+    tipo: "Design personalizado com Henna",
+    descricao: "Com a henna podemos definir, cobrir falhas, alongar e destacar, deixando um efeito mais marcado",
+    preco: 70
+  },
+  {
+    tipo: "Micropigmentação Shadow Sombreado",
+    descricao: "Alinhamento e efeito encorpado dos fios",
+    preco: 120
+  },
+  { 
+    tipo: "Micropigmentação Nanoblading Fios realistas",
+    descricao: "Técnica semipermanente de design que cria traços ultrafinos e delicados para imitar o caimento, a espessura e a direção dos pelos naturais",
+    preco: 80
+  },
+  {
+    tipo: "Micropigmentação Labial(Técnica de revitalização da cor)",
+    descricao: "Procedimento estético superficial que aplica pigmento nos lábios para devolver cor, uniformidade e viço, mantendo um acabamento natural",
+    preco: 90
+  }
+];
+
+const corpoTabela = document.getElementById("tabela-sobrancelhas");
+
+function formatarMoeda(valor) {
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+}
+
+function renderizarTabela(lista) {
+  corpoTabela.innerHTML = "";
+
+  lista.forEach((servico) => {
+    const linha = document.createElement("tr");
+    linha.innerHTML = `
+      <td>${servico.tipo}</td>
+      <td>${servico.descricao}</td>
+      <td>${formatarMoeda(servico.preco)}</td>
+    `;
+    corpoTabela.appendChild(linha);
+  });
+}
+
+renderizarTabela(servicosSobrancelha);
+</script>      
+
+      
+<div id="rodape">
+                   MARTA MALAVAZI SOBRANCELHAS
+                 </div>
+            
+        
+                            
+    
