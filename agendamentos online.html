@@ -44,6 +44,20 @@ nav a {
     margin: 0 10px;
 }
 
+#menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#menu a {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 4px;
+}
+
 nav a:hover {
     text-decoration: underline;
 }
@@ -255,6 +269,18 @@ footer {
 }
 
 @media(max-width: 600px) {
+    #menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+
+    #menu a {
+        display: block;
+        padding: 10px;
+        text-align: center;
+    }
+
     .postagem {
         padding: 20px;
     }
@@ -278,16 +304,16 @@ footer {
 
 <body>
     <div id="menu">
-          <a href="index.html">Home</a> |
-          <a href="carreira profissional.html">Carreira profissional</a> |
-          <a href="preços e tipos de sobrancelha.html">Preços e tipos de sobrancelhas</a> |
-          <a href="agendamentos online.html">Agendamentos online</a> |
+          <a href="index.html">Home</a>
+          <a href="carreira profissional.html">Carreira profissional</a>
+          <a href="preços e tipos de sobrancelha.html">Preços e tipos de sobrancelhas</a>
+          <a href="agendamentos online.html">Agendamentos online</a>
           <a href="contato.html">Contato</a>
          
        </div>
 
 <header>
-    <h1>MARTA MALAVAZI <span style="color:#fff;"></span><h1> SOBRANCELHAS <span style="color:black"</h1>
+    <h1>MARTA MALAVAZI SOBRANCELHAS</h1>
     <p>Design de Sobrancelhas e Estética</p>
 
     <nav>

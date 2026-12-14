@@ -16,6 +16,7 @@ body {
     font-size: 1em;
     font-family: "Trebuchet MS", Helvetica, sans-serif;
     background: #D8BFD8;
+    color: #4e4e4e;
 }
 
 /* CABEÇALHO */
@@ -57,9 +58,11 @@ a {
 #area-cabecalho a:visited {
     color: white;
     padding: 8px 12px;
+    border-radius: 4px;
 }
 
-#area-cabecalho a:hover {
+#area-cabecalho a:hover,
+#area-cabecalho a:focus-visible {
     color: #f7b600;
     background: white;
 }
@@ -93,6 +96,10 @@ a {
     height: auto;
     display: block;
     margin: 0 auto;
+}
+
+.postagem img.icone-contato {
+    width: clamp(120px, 35vw, 220px);
 }
 
 /* TEXTOS */
@@ -180,10 +187,8 @@ th, td {
     }
 
     #menu {
-        display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 8px;
+        align-items: stretch;
     }
 
     #menu a {
@@ -191,6 +196,7 @@ th, td {
         width: 100%;
         padding: 12px;
         font-size: 15px;
+        text-align: center;
     }
 
     #area-principal {
